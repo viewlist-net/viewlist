@@ -1,5 +1,9 @@
 # Viewlist
 
+<p align="center">
+  <img src="og-image.webp" alt="Viewlist - Every good site. One clean list." width="900" />
+</p>
+
 **Viewlist** is a clean, ranked directory of the best free websites for movies, anime, manga, live TV, sports, music, ebooks, games, software, AI tools, ad blockers, and VPN services.
 
 Live site: [https://viewlist.net](https://viewlist.net)
@@ -18,23 +22,23 @@ Finding useful free sites is hard. Random lists are messy. Viewlist keeps everyt
 
 Viewlist covers popular niches in one place:
 
-| Category | Clean URL |
+| Category | Page |
 | --- | --- |
-| Movies & TV Shows | `/movies-and-tv-shows` |
-| AI Tools & Resources | `/ai` |
-| Anime Streaming | `/anime-streaming` |
-| Manga & Webtoons | `/manga-and-webtoons` |
-| Live TV & Channels | `/live-tv-and-channels` |
-| Live Sports Streams | `/live-sports-streams` |
-| Music & Audio | `/music-and-audio` |
-| eBooks & Audiobooks | `/ebooks-and-audiobooks` |
-| Comics | `/comics` |
-| Asian Drama | `/asian-drama` |
-| Games | `/games` |
-| Free & Open Source Software | `/free-and-open-source-software` |
-| Courses & Learning | `/courses-and-learning` |
-| Ad Blockers & Privacy Tools | `/ad-blockers-and-privacy-tools` |
-| VPN Services | `/vpn-services` |
+| Movies & TV Shows | [viewlist.net/movies-and-tv-shows](https://viewlist.net/movies-and-tv-shows) |
+| AI Tools & Resources | [viewlist.net/ai](https://viewlist.net/ai) |
+| Anime Streaming | [viewlist.net/anime-streaming](https://viewlist.net/anime-streaming) |
+| Manga & Webtoons | [viewlist.net/manga-and-webtoons](https://viewlist.net/manga-and-webtoons) |
+| Live TV & Channels | [viewlist.net/live-tv-and-channels](https://viewlist.net/live-tv-and-channels) |
+| Live Sports Streams | [viewlist.net/live-sports-streams](https://viewlist.net/live-sports-streams) |
+| Music & Audio | [viewlist.net/music-and-audio](https://viewlist.net/music-and-audio) |
+| eBooks & Audiobooks | [viewlist.net/ebooks-and-audiobooks](https://viewlist.net/ebooks-and-audiobooks) |
+| Comics | [viewlist.net/comics](https://viewlist.net/comics) |
+| Asian Drama | [viewlist.net/asian-drama](https://viewlist.net/asian-drama) |
+| Games | [viewlist.net/games](https://viewlist.net/games) |
+| Free & Open Source Software | [viewlist.net/free-and-open-source-software](https://viewlist.net/free-and-open-source-software) |
+| Courses & Learning | [viewlist.net/courses-and-learning](https://viewlist.net/courses-and-learning) |
+| Ad Blockers & Privacy Tools | [viewlist.net/ad-blockers-and-privacy-tools](https://viewlist.net/ad-blockers-and-privacy-tools) |
+| VPN Services | [viewlist.net/vpn-services](https://viewlist.net/vpn-services) |
 
 ---
 
@@ -42,13 +46,9 @@ Viewlist covers popular niches in one place:
 
 - Ranked website lists (not random)
 - Fast search across sites, tags, and categories
-- Clean SEO-friendly URLs (no `index.html`, no query params)
-- Category filters (when configured)
-- Premium + pinned highlighting for promoted sites
-- Mobile-first responsive UI
-- Static HTML for better SEO and crawler support
-- Sitemap + structured data for Search Console discovery
-- Local SVG icons (fast, no CDN dependency)
+- Clean category pages for every niche
+- Mobile-friendly design
+- Regular updates with better alternatives
 
 ---
 
@@ -58,106 +58,10 @@ Viewlist covers popular niches in one place:
 
 ---
 
-## Project structure
-
-```text
-viewlist/
-├── index.html                 # Homepage
-├── category.html              # Fallback category template (noindex)
-├── movies-and-tv-shows        # Static category pages (extensionless)
-├── anime-streaming
-├── ai
-├── ...
-├── css/style.css              # Styles
-├── js/data.js                 # Main catalog (edit this)
-├── js/app.js                  # App logic
-├── icons/                     # Local SVG icons
-├── sitemap.xml
-├── robots.txt
-└── cloudpanel-nginx-cache.conf
-```
-
----
-
-## Edit the catalog
-
-All rankings and website data live in one file:
-
-```text
-js/data.js
-```
-
-You can:
-
-1. Change site name / domain / social links
-2. Add / remove / reorder categories
-3. Add / remove / reorder websites
-4. Set `featured`, `premium`, `pinned`, and `premiumRank`
-5. Add category `filters`
-
-Ranking rule:
-
-- Array order = normal ranking
-- `premium + pinned` sites appear at the top by `premiumRank`
-- `premium` only sites appear above normal sites by `premiumRank`
-
----
-
-## Local preview
-
-Open `index.html` in a browser, or serve the folder with any static server.
-
-Example:
-
-```bash
-npx serve .
-```
-
-Then open:
-
-- Homepage: `/`
-- Category example: `/movies-and-tv-shows`
-
----
-
-## Deploy notes (CloudPanel / Nginx)
-
-This site uses extensionless category files. Use the included Nginx snippet:
-
-```text
-cloudpanel-nginx-cache.conf
-```
-
-Important:
-
-- Serve category paths as `text/html`
-- Keep `js/data.js` on no-cache / must-revalidate so ranking updates appear instantly
-- Cache icons/images for long TTL
-
----
-
-## SEO checklist included
-
-- Unique titles and meta descriptions per page
-- Canonical URLs
-- Open Graph / Twitter cards
-- Pre-rendered site names in category HTML
-- ItemList structured data
-- `sitemap.xml`
-- `robots.txt`
-
----
-
 ## Community
 
 - Discord: [Join Viewlist](https://discord.gg/2VWXMpzMj6)
 - Reddit: [r/viewlist](https://www.reddit.com/r/viewlist)
-
----
-
-## License
-
-Use for your own Viewlist deployment. Keep rankings accurate and update regularly.
 
 ---
 
